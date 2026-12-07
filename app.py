@@ -8,13 +8,13 @@ st.set_page_config(
     layout="centered",
 )
 
-# Сбалансированная тёмная палитра (Deep Slate & Obsidian) с высоким контрастом
+# Тёмная высококонтрастная палитра, крупный шрифт и цветные статусные карточки
 st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    /* 1. Глубокий тёмный фон страницы */
+    /* 1. Базовый тёмный фон страницы */
     :root, html, body, [data-testid="stAppViewContainer"], .stApp {
         color-scheme: dark !important;
         background-color: #0B0E14 !important;
@@ -27,67 +27,50 @@ st.markdown(
     }
 
     .block-container {
-        max-width: 740px !important;
+        max-width: 750px !important;
         padding-top: 2rem !important;
         padding-bottom: 3rem !important;
     }
 
-    /* 2. Заголовок страницы */
-    .app-header {
-        margin-bottom: 1.4rem;
-    }
-    .app-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 13px;
-        font-weight: 700;
-        color: #93C5FD;
-        background-color: #172554;
-        border: 1px solid #1E40AF;
-        padding: 5px 13px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-        letter-spacing: 0.01em;
-    }
+    /* 2. Крупный заголовок без лишних технических подзаголовков */
     .app-title {
-        font-size: 33px !important;
+        font-size: 34px !important;
         font-weight: 800 !important;
         color: #F8FAFC !important;
         letter-spacing: -0.025em !important;
         line-height: 1.18 !important;
-        margin: 0 !important;
+        margin: 0 0 1.35rem 0 !important;
     }
 
-    /* 3. Тёмные карточки с мягкими скруглениями и тонкой рамкой */
+    /* 3. Карточки с мягкими скруглениями и тонкой рамкой */
     [data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #141821 !important;
         border: 1px solid #262C3A !important;
         border-radius: 16px !important;
-        padding: 18px 20px !important;
+        padding: 20px 22px !important;
         box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
-        margin-bottom: 1.2rem !important;
+        margin-bottom: 1.25rem !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. Крупные светлые подписи полей */
+    /* 4. Увеличенный шрифт подписей над полями */
     [data-testid="stWidgetLabel"] p,
     [data-testid="stWidgetLabel"] label,
     [data-testid="stWidgetLabel"] span {
-        font-size: 17px !important;
+        font-size: 18px !important;
         font-weight: 600 !important;
         color: #E2E8F0 !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 5px !important;
     }
 
-    /* 5. Тёмные поля ввода даты, времени и выпадающий список */
+    /* 5. Крупные поля ввода даты, времени и выпадающий список */
     [data-baseweb="input"] > div,
     [data-baseweb="base-input"],
     [data-baseweb="select"] > div {
         background-color: #1C2230 !important;
         border: 1.5px solid #334155 !important;
         border-radius: 12px !important;
-        min-height: 50px !important;
+        min-height: 54px !important;
         transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
     }
 
@@ -101,7 +84,7 @@ st.markdown(
     [data-baseweb="input"] input,
     [data-baseweb="select"] span,
     [data-baseweb="select"] div {
-        font-size: 17px !important;
+        font-size: 18px !important;
         font-weight: 500 !important;
         color: #F8FAFC !important;
         -webkit-text-fill-color: #F8FAFC !important;
@@ -114,7 +97,7 @@ st.markdown(
         color: #94A3B8 !important;
     }
 
-    /* Выпадающие меню списка и календаря */
+    /* Выпадающие списки и календарь */
     [data-baseweb="popover"],
     [data-baseweb="popover"] > div,
     [data-baseweb="calendar"],
@@ -127,7 +110,7 @@ st.markdown(
     [data-baseweb="calendar"] button,
     [data-baseweb="calendar"] div,
     [role="option"] {
-        font-size: 16px !important;
+        font-size: 17px !important;
         color: #F1F5F9 !important;
         background-color: #1C2230 !important;
     }
@@ -138,24 +121,24 @@ st.markdown(
         font-weight: 600 !important;
     }
 
-    /* 6. Чекбокс */
+    /* 6. Чекбоксы с крупным шрифтом */
     [data-testid="stCheckbox"] {
-        padding-top: 4px !important;
-        padding-bottom: 6px !important;
+        padding-top: 6px !important;
+        padding-bottom: 8px !important;
     }
     [data-testid="stCheckbox"] label p,
     [data-testid="stCheckbox"] label span {
-        font-size: 17px !important;
+        font-size: 18px !important;
         font-weight: 600 !important;
         color: #E2E8F0 !important;
     }
 
-    /* 7. Кнопки в одну линию: акцентная «Проверить» и тёмная «Очистить» */
+    /* 7. Кнопки с крупным шрифтом в одну линию */
     [data-testid="stBaseButton-primary"] {
         background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
         border: 1px solid #60A5FA !important;
         border-radius: 12px !important;
-        min-height: 50px !important;
+        min-height: 54px !important;
         box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
         transition: transform 0.15s ease, box-shadow 0.15s ease !important;
     }
@@ -166,7 +149,7 @@ st.markdown(
     }
     [data-testid="stBaseButton-primary"] p,
     [data-testid="stBaseButton-primary"] span {
-        font-size: 17px !important;
+        font-size: 18px !important;
         font-weight: 700 !important;
         color: #FFFFFF !important;
     }
@@ -175,7 +158,7 @@ st.markdown(
         background-color: #1C2230 !important;
         border: 1.5px solid #334155 !important;
         border-radius: 12px !important;
-        min-height: 50px !important;
+        min-height: 54px !important;
         transition: all 0.15s ease !important;
     }
     [data-testid="stBaseButton-secondary"]:hover {
@@ -185,21 +168,21 @@ st.markdown(
     }
     [data-testid="stBaseButton-secondary"] p,
     [data-testid="stBaseButton-secondary"] span {
-        font-size: 17px !important;
+        font-size: 18px !important;
         font-weight: 600 !important;
         color: #E2E8F0 !important;
     }
 
     /* 8. Заголовок блока «Результат» */
     .result-heading {
-        font-size: 19px;
+        font-size: 20px;
         font-weight: 700;
         color: #F8FAFC;
-        margin-top: 10px;
+        margin-top: 12px;
         margin-bottom: 10px;
     }
 
-    /* 9. Тёмные статусные плашки результата строго внутри рамки */
+    /* 9. Цветные статусные плашки с иконками в блоке «Результат» */
     [data-testid="stMarkdownContainer"] {
         width: 100% !important;
         max-width: 100% !important;
@@ -212,7 +195,7 @@ st.markdown(
         width: 100% !important;
         max-width: 100% !important;
         border-radius: 14px;
-        padding: 18px 20px;
+        padding: 20px 22px;
         margin: 2px 0;
         overflow-wrap: break-word;
     }
@@ -223,30 +206,30 @@ st.markdown(
         border: 1.5px dashed #3B4254;
         color: #E2E8F0;
     }
-    /* Ошибка / просрочка */
+    /* Красная плашка — при ошибке или просрочке */
     .status-danger {
         background-color: #2A1215;
-        border: 1.5px solid #EF4444;
+        border: 2px solid #EF4444;
         color: #FECACA;
     }
     .status-danger .status-title,
     .status-danger .status-timer-value {
         color: #FCA5A5;
     }
-    /* Скорый дедлайн */
+    /* Янтарная плашка — если осталось меньше 3 часов */
     .status-warning {
         background-color: #271C0C;
-        border: 1.5px solid #F59E0B;
+        border: 2px solid #F59E0B;
         color: #FDE68A;
     }
     .status-warning .status-title,
     .status-warning .status-timer-value {
         color: #FCD34D;
     }
-    /* Всё совпадает */
+    /* Изумрудная плашка — если всё верно */
     .status-success {
         background-color: #0D261D;
-        border: 1.5px solid #10B981;
+        border: 2px solid #10B981;
         color: #A7F3D0;
     }
     .status-success .status-title,
@@ -261,56 +244,56 @@ st.markdown(
         margin-bottom: 10px;
     }
     .status-icon {
-        font-size: 22px;
+        font-size: 24px;
         line-height: 1;
     }
     .status-title {
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 800;
         line-height: 1.25;
     }
     .status-list {
         margin: 0 0 14px 0;
         padding-left: 22px;
-        font-size: 16px;
+        font-size: 17px;
         line-height: 1.55;
     }
     .status-list li {
-        margin-bottom: 5px;
+        margin-bottom: 6px;
     }
     .status-desc {
-        font-size: 16px;
+        font-size: 17px;
         line-height: 1.55;
         margin-bottom: 14px;
     }
     .status-timer {
         padding-top: 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
     .status-timer-label {
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: #94A3B8;
-        margin-bottom: 3px;
+        margin-bottom: 4px;
     }
     .status-timer-value {
-        font-size: 27px;
+        font-size: 29px;
         font-weight: 800;
         letter-spacing: -0.02em;
         line-height: 1.2;
     }
     .status-timer-meta {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 500;
         margin-top: 6px;
-        opacity: 0.85;
+        opacity: 0.88;
     }
 
-    /* 10. Тёмная информационная карточка «Правила работы» */
+    /* 10. Информационная карточка «Правила работы» */
     .rules-header {
-        font-size: 19px;
+        font-size: 20px;
         font-weight: 700;
         color: #F8FAFC;
         margin-bottom: 12px;
@@ -322,9 +305,9 @@ st.markdown(
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        padding: 9px 0;
+        padding: 10px 0;
         border-bottom: 1px solid #222836;
-        font-size: 16px;
+        font-size: 17px;
         line-height: 1.5;
         color: #CBD5E1;
     }
@@ -334,13 +317,13 @@ st.markdown(
     }
     .rule-num {
         flex-shrink: 0;
-        width: 26px;
-        height: 26px;
+        width: 28px;
+        height: 28px;
         border-radius: 8px;
         background-color: #1E293B;
         border: 1px solid #334155;
         color: #60A5FA;
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 700;
         display: flex;
         align-items: center;
@@ -348,7 +331,7 @@ st.markdown(
         margin-top: 1px;
     }
 
-    /* 11. Тёмный аккордеон «Ручной расчёт» */
+    /* 11. Аккордеон «Ручной расчёт» */
     [data-testid="stExpander"] {
         background-color: #141821 !important;
         border: 1px solid #262C3A !important;
@@ -358,7 +341,7 @@ st.markdown(
     [data-testid="stExpander"] summary,
     [data-testid="stExpander"] summary p,
     [data-testid="stExpander"] summary span {
-        font-size: 16px !important;
+        font-size: 17px !important;
         font-weight: 600 !important;
         color: #E2E8F0 !important;
     }
@@ -429,6 +412,7 @@ if "custom_now_time" not in st.session_state:
     st.session_state.custom_now_time = time(14, 0)
 
 
+# Автоматическая активация ручного расчёта при изменении даты или времени «Сегодня»
 def enable_custom_now() -> None:
     st.session_state.use_custom_now = True
     st.session_state.checked = True
@@ -443,14 +427,9 @@ def clear_form() -> None:
     st.session_state.checked = False
 
 
-# Заголовок страницы
+# Заголовок страницы (без технического подзаголовка)
 st.markdown(
-    """
-<div class="app-header">
-  <div class="app-pill">📅 Учебный помощник</div>
-  <h1 class="app-title">Проверка студенческих дедлайнов</h1>
-</div>
-    """,
+    '<h1 class="app-title">Проверка студенческих дедлайнов</h1>',
     unsafe_allow_html=True,
 )
 
@@ -624,8 +603,8 @@ with st.container(border=True):
         unsafe_allow_html=True,
     )
 
-# Дополнительный блок для проверки расчёта на любую заданную дату/время
-with st.expander("Ручной расчёт (проверка на заданную дату)"):
+# Блок «Ручной расчёт» с автоактивацией при изменении даты или времени
+with st.expander("Ручной расчёт"):
     st.checkbox(
         "Использовать заданное «Сегодня» вместо системных часов",
         key="use_custom_now",
