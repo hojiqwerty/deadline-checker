@@ -8,7 +8,7 @@ st.set_page_config(
     layout="centered",
 )
 
-# Крупный шрифт и аккуратные отступы без поломки системных цветов темы Streamlit
+# Крупный шрифт, строгая фиксация ширины внутри рамок и тёмные карточки статуса
 st.markdown(
     """
     <style>
@@ -34,7 +34,7 @@ st.markdown(
         margin-bottom: 0.6rem !important;
     }
 
-    /* Крупные подписи над полями (цвет берётся из темы автоматически) */
+    /* Крупные подписи над полями */
     [data-testid="stWidgetLabel"] p,
     [data-testid="stWidgetLabel"] label {
         font-size: 1.18rem !important;
@@ -95,6 +95,10 @@ st.markdown(
     }
 
     /* Текст и нумерованный список правил */
+    [data-testid="stMarkdownContainer"] {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
     [data-testid="stMarkdownContainer"] p,
     [data-testid="stMarkdownContainer"] li {
         font-size: 1.16rem !important;
@@ -107,31 +111,56 @@ st.markdown(
         font-weight: 600 !important;
     }
 
-    /* Самодостаточные цветные плашки в блоке «Результат» */
+    /* Тёмные статусные карточки внутри блока «Результат» (строго в пределах рамки) */
+    .status-card,
+    .status-card * {
+        box-sizing: border-box !important;
+    }
     .status-card {
+        width: 100% !important;
+        max-width: 100% !important;
         border-radius: 12px;
         padding: 18px 20px;
-        margin-top: 4px;
+        margin: 4px 0 2px 0;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
     }
+
+    /* Ожидание проверки (тёмный графит) */
     .status-neutral {
-        background-color: #F1F5F9;
-        border: 1.5px solid #CBD5E1;
-        color: #0F172A;
+        background-color: #161922;
+        border: 1.5px solid #2E3440;
+        color: #F1F5F9;
     }
+    /* Ошибка / просрочка (тёмно-бордовый) */
     .status-danger {
-        background-color: #FEF2F2;
-        border: 2px solid #EF4444;
-        color: #7F1D1D;
+        background-color: #2A1215;
+        border: 1.5px solid #EF4444;
+        color: #FECACA;
     }
+    .status-danger .status-header,
+    .status-danger .status-timer-value {
+        color: #FCA5A5;
+    }
+    /* Дедлайн скоро (тёмно-янтарный) */
     .status-warning {
-        background-color: #FFFBEB;
-        border: 2px solid #F59E0B;
-        color: #78350F;
+        background-color: #271D0C;
+        border: 1.5px solid #F59E0B;
+        color: #FDE68A;
     }
+    .status-warning .status-header,
+    .status-warning .status-timer-value {
+        color: #FCD34D;
+    }
+    /* Всё верно (тёмно-изумрудный) */
     .status-success {
-        background-color: #ECFDF5;
-        border: 2px solid #10B981;
-        color: #064E3B;
+        background-color: #0D261D;
+        border: 1.5px solid #10B981;
+        color: #A7F3D0;
+    }
+    .status-success .status-header,
+    .status-success .status-timer-value {
+        color: #6EE7B7;
     }
 
     .status-header {
@@ -158,14 +187,14 @@ st.markdown(
     }
     .status-timer-box {
         padding-top: 12px;
-        border-top: 1px solid rgba(15, 23, 42, 0.15);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
     }
     .status-timer-label {
         font-size: 0.9rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        opacity: 0.85;
+        color: #94A3B8;
         margin-bottom: 2px;
     }
     .status-timer-value {
@@ -176,7 +205,7 @@ st.markdown(
     .status-timer-meta {
         font-size: 0.98rem;
         margin-top: 6px;
-        opacity: 0.85;
+        opacity: 0.82;
     }
 
     /* Скрываем иконку-якорь рядом с заголовками */
