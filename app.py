@@ -14,7 +14,7 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    /* 1. Глубокий тёмный фон страницы без слепящего белого */
+    /* 1. Глубокий тёмный фон страницы */
     :root, html, body, [data-testid="stAppViewContainer"], .stApp {
         color-scheme: dark !important;
         background-color: #0B0E14 !important;
@@ -114,7 +114,7 @@ st.markdown(
         color: #94A3B8 !important;
     }
 
-    /* Выпадающие меню списка и календаря в тёмном стиле */
+    /* Выпадающие меню списка и календаря */
     [data-baseweb="popover"],
     [data-baseweb="popover"] > div,
     [data-baseweb="calendar"],
@@ -217,13 +217,13 @@ st.markdown(
         overflow-wrap: break-word;
     }
 
-    /* Ожидание проверки (тёмный графит) */
+    /* Ожидание проверки */
     .status-neutral {
         background-color: #1A202C;
         border: 1.5px dashed #3B4254;
         color: #E2E8F0;
     }
-    /* Ошибка / просрочка (глубокий тёмно-бордовый) */
+    /* Ошибка / просрочка */
     .status-danger {
         background-color: #2A1215;
         border: 1.5px solid #EF4444;
@@ -233,7 +233,7 @@ st.markdown(
     .status-danger .status-timer-value {
         color: #FCA5A5;
     }
-    /* Скорый дедлайн (тёмно-янтарный) */
+    /* Скорый дедлайн */
     .status-warning {
         background-color: #271C0C;
         border: 1.5px solid #F59E0B;
@@ -243,7 +243,7 @@ st.markdown(
     .status-warning .status-timer-value {
         color: #FCD34D;
     }
-    /* Всё совпадает (тёмно-изумрудный) */
+    /* Всё совпадает */
     .status-success {
         background-color: #0D261D;
         border: 1.5px solid #10B981;
@@ -429,11 +429,17 @@ if "custom_now_time" not in st.session_state:
     st.session_state.custom_now_time = time(14, 0)
 
 
+def enable_custom_now() -> None:
+    st.session_state.use_custom_now = True
+    st.session_state.checked = True
+
+
 def clear_form() -> None:
     st.session_state.deadline_date = date(2026, 11, 27)
     st.session_state.deadline_time = time(23, 0)
     st.session_state.deadline_weekday = "Понедельник"
     st.session_state.check_time = False
+    st.session_state.use_custom_now = False
     st.session_state.checked = False
 
 
@@ -630,10 +636,12 @@ with st.expander("Ручной расчёт (проверка на заданн�
             "Текущая дата (Сегодня)",
             format="DD.MM.YYYY",
             key="custom_now_date",
+            on_change=enable_custom_now,
         )
     with c2:
         st.time_input(
             "Текущее время",
             step=60,
             key="custom_now_time",
+            on_change=enable_custom_now,
         )
