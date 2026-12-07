@@ -7,30 +7,38 @@ st.set_page_config(
     layout="centered",
 )
 
-# Стилизация: крупный читаемый шрифт, плавные рамки и аккуратные отступы
+# Современное оформление с крупным шрифтом, плавными карточками и акцентами
 st.markdown(
     """
     <style>
-    /* Убираем лишний верхний отступ страницы */
+    /* Основной контейнер страницы */
     .block-container {
-        padding-top: 2.2rem !important;
+        padding-top: 2rem !important;
         padding-bottom: 2.5rem !important;
-        max-width: 760px !important;
+        max-width: 780px !important;
     }
 
-    /* Главный заголовок */
-    h1 {
-        font-size: 2.7rem !important;
+    /* Стилизованный заголовок с акцентной полосой */
+    .hero-header {
+        padding: 1.35rem 1.6rem;
+        border-radius: 18px;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(99, 102, 241, 0.10) 100%);
+        border: 1px solid rgba(99, 102, 241, 0.30);
+        margin-bottom: 1.4rem;
+    }
+    .hero-title {
+        font-size: 2.55rem !important;
         font-weight: 800 !important;
         letter-spacing: -0.02em !important;
-        margin-bottom: 1.2rem !important;
         line-height: 1.15 !important;
+        margin: 0 !important;
     }
 
-    /* Подзаголовки (Правила работы) */
+    /* Подзаголовки разделов */
     h2, h3 {
-        font-size: 1.75rem !important;
+        font-size: 1.7rem !important;
         font-weight: 700 !important;
+        margin-top: 0.4rem !important;
         margin-bottom: 0.75rem !important;
     }
 
@@ -39,51 +47,68 @@ st.markdown(
     [data-testid="stWidgetLabel"] label {
         font-size: 1.25rem !important;
         font-weight: 600 !important;
-        margin-bottom: 0.3rem !important;
+        margin-bottom: 0.35rem !important;
     }
 
     /* Поля ввода даты, времени и выпадающий список */
-    [data-baseweb="input"] input,
+    [data-baseweb="input"] > div,
     [data-baseweb="select"] > div {
-        font-size: 1.25rem !important;
-        min-height: 3.2rem !important;
+        min-height: 3.3rem !important;
         border-radius: 12px !important;
+        border-width: 1.5px !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
-
-    /* Текст внутри выпадающего списка */
+    [data-baseweb="input"] input,
     [data-baseweb="select"] span,
     [data-baseweb="select"] div {
         font-size: 1.25rem !important;
     }
 
-    /* Чекбокс «Проверить время» */
+    /* Чекбоксы */
     [data-testid="stCheckbox"] {
-        margin-top: 0.4rem !important;
-        margin-bottom: 0.6rem !important;
+        margin-top: 0.45rem !important;
+        margin-bottom: 0.65rem !important;
     }
     [data-testid="stCheckbox"] label p {
         font-size: 1.25rem !important;
         font-weight: 600 !important;
     }
 
-    /* Кнопки «Проверить» и «Очистить» */
-    [data-testid="stBaseButton-primary"],
-    [data-testid="stBaseButton-secondary"] {
-        min-height: 3.2rem !important;
+    /* Кнопка «Проверить» (акцентный синий градиент) */
+    [data-testid="stBaseButton-primary"] {
+        min-height: 3.35rem !important;
         border-radius: 12px !important;
+        border: none !important;
+        background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.30) !important;
         transition: transform 0.15s ease, box-shadow 0.15s ease !important;
     }
-    [data-testid="stBaseButton-primary"]:hover,
+    [data-testid="stBaseButton-primary"]:hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.42) !important;
+    }
+    [data-testid="stBaseButton-primary"] p {
+        font-size: 1.25rem !important;
+        font-weight: 700 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Кнопка «Очистить» */
+    [data-testid="stBaseButton-secondary"] {
+        min-height: 3.35rem !important;
+        border-radius: 12px !important;
+        border-width: 1.5px !important;
+        transition: transform 0.15s ease !important;
+    }
     [data-testid="stBaseButton-secondary"]:hover {
         transform: translateY(-1px) !important;
     }
-    [data-testid="stBaseButton-primary"] p,
     [data-testid="stBaseButton-secondary"] p {
         font-size: 1.25rem !important;
         font-weight: 700 !important;
     }
 
-    /* Обычный текст и пункты правил */
+    /* Обычный текст и список правил */
     [data-testid="stMarkdownContainer"] p,
     [data-testid="stMarkdownContainer"] li {
         font-size: 1.22rem !important;
@@ -91,18 +116,32 @@ st.markdown(
     }
 
     /* Плашки уведомлений (Предупреждение / Успех) */
+    [data-testid="stAlert"] {
+        border-radius: 12px !important;
+    }
     [data-testid="stAlert"] p {
         font-size: 1.22rem !important;
         line-height: 1.55 !important;
     }
 
-    /* Красивые скруглённые рамки контейнеров */
+    /* Карточки и рамки */
     [data-testid="stVerticalBlockBorderWrapper"] {
-        border-radius: 16px !important;
-        padding: 0.4rem !important;
+        border-radius: 18px !important;
+        padding: 0.5rem !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
     }
 
-    /* Скрываем иконку якоря рядом с заголовком */
+    /* Блок «Ручной расчёт» */
+    [data-testid="stExpander"] {
+        border-radius: 16px !important;
+        overflow: hidden !important;
+    }
+    [data-testid="stExpander"] summary p {
+        font-size: 1.22rem !important;
+        font-weight: 600 !important;
+    }
+
+    /* Скрываем иконку-якорь рядом с заголовками */
     [data-testid="stHeaderActionElements"] {
         display: none !important;
     }
@@ -156,6 +195,12 @@ if "check_time" not in st.session_state:
     st.session_state.check_time = True
 if "checked" not in st.session_state:
     st.session_state.checked = False
+if "use_custom_now" not in st.session_state:
+    st.session_state.use_custom_now = False
+if "custom_now_date" not in st.session_state:
+    st.session_state.custom_now_date = date(2026, 11, 27)
+if "custom_now_time" not in st.session_state:
+    st.session_state.custom_now_time = time(14, 0)
 
 
 def clear_form() -> None:
@@ -166,7 +211,15 @@ def clear_form() -> None:
     st.session_state.checked = False
 
 
-st.title("Проверка студенческих дедлайнов")
+# Заголовок страницы
+st.markdown(
+    """
+    <div class="hero-header">
+        <h1 class="hero-title">Проверка студенческих дедлайнов</h1>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Основная форма в рамке
 with st.container(border=True):
@@ -211,7 +264,14 @@ with st.container(border=True):
             selected_day: str = st.session_state.deadline_weekday
             actual_day: str = WEEKDAYS[d_date.weekday()]
 
-            now_dt = get_now()
+            if st.session_state.use_custom_now:
+                now_dt = datetime.combine(
+                    st.session_state.custom_now_date,
+                    st.session_state.custom_now_time,
+                )
+            else:
+                now_dt = get_now()
+
             deadline_dt = datetime.combine(d_date, d_time)
             diff_seconds = int((deadline_dt - now_dt).total_seconds())
 
@@ -242,8 +302,12 @@ with st.container(border=True):
                 st.success(f"Дата и день недели совпадают (**{actual_day}**). Ошибок не найдено.")
 
             st.markdown(f"**Осталось времени:** {time_status}")
+            st.markdown(
+                f"**Текущее время для расчёта:** {now_dt.strftime('%d.%m.%Y %H:%M')} "
+                f"({WEEKDAYS[now_dt.weekday()]})"
+            )
 
-# Правила работы (6 предложений из наброска)
+# Правила работы
 with st.container(border=True):
     st.subheader("Правила работы")
     st.markdown(
@@ -256,3 +320,23 @@ with st.container(border=True):
 6. Данные **не сохраняются** на внешний сервер, всё локально.
         """
     )
+
+# Выбор сегодняшней даты и времени для проверки расчёта
+with st.expander("Ручной расчёт"):
+    st.checkbox(
+        "Использовать заданное «Сегодня» вместо системных часов",
+        key="use_custom_now",
+    )
+    c1, c2 = st.columns(2, gap="medium")
+    with c1:
+        st.date_input(
+            "Текущая дата (Сегодня)",
+            format="DD.MM.YYYY",
+            key="custom_now_date",
+        )
+    with c2:
+        st.time_input(
+            "Текущее время",
+            step=60,
+            key="custom_now_time",
+        )
