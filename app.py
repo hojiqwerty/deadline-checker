@@ -8,22 +8,22 @@ st.set_page_config(
     layout="centered",
 )
 
-# Единая высококонтрастная палитра (Soft Alabaster & Deep Obsidian) в духе Notion
+# Сбалансированная тёмная палитра (Deep Slate & Obsidian) с высоким контрастом
 st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    /* 1. Базовый фон и защита от конфликтов системной темы браузера */
+    /* 1. Глубокий тёмный фон страницы без слепящего белого */
     :root, html, body, [data-testid="stAppViewContainer"], .stApp {
-        color-scheme: light !important;
-        background-color: #F4F5F7 !important;
-        color: #111827 !important;
+        color-scheme: dark !important;
+        background-color: #0B0E14 !important;
+        color: #F1F5F9 !important;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     }
 
     [data-testid="stHeader"] {
-        background-color: rgba(244, 245, 247, 0.85) !important;
+        background-color: rgba(11, 14, 20, 0.85) !important;
     }
 
     .block-container {
@@ -42,9 +42,9 @@ st.markdown(
         gap: 6px;
         font-size: 13px;
         font-weight: 700;
-        color: #1D4ED8;
-        background-color: #EFF6FF;
-        border: 1px solid #BFDBFE;
+        color: #93C5FD;
+        background-color: #172554;
+        border: 1px solid #1E40AF;
         padding: 5px 13px;
         border-radius: 999px;
         margin-bottom: 10px;
@@ -53,39 +53,39 @@ st.markdown(
     .app-title {
         font-size: 33px !important;
         font-weight: 800 !important;
-        color: #0F172A !important;
+        color: #F8FAFC !important;
         letter-spacing: -0.025em !important;
         line-height: 1.18 !important;
         margin: 0 !important;
     }
 
-    /* 3. Карточки с мягкими скруглениями, тонкими границами и лёгкой тенью */
+    /* 3. Тёмные карточки с мягкими скруглениями и тонкой рамкой */
     [data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
+        background-color: #141821 !important;
+        border: 1px solid #262C3A !important;
         border-radius: 16px !important;
         padding: 18px 20px !important;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 10px 24px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
         margin-bottom: 1.2rem !important;
         box-sizing: border-box !important;
     }
 
-    /* 4. Крупные контрастные подписи полей */
+    /* 4. Крупные светлые подписи полей */
     [data-testid="stWidgetLabel"] p,
     [data-testid="stWidgetLabel"] label,
     [data-testid="stWidgetLabel"] span {
         font-size: 17px !important;
         font-weight: 600 !important;
-        color: #111827 !important;
+        color: #E2E8F0 !important;
         margin-bottom: 4px !important;
     }
 
-    /* 5. Поля ввода даты, времени и выпадающий список */
+    /* 5. Тёмные поля ввода даты, времени и выпадающий список */
     [data-baseweb="input"] > div,
     [data-baseweb="base-input"],
     [data-baseweb="select"] > div {
-        background-color: #F8FAFC !important;
-        border: 1.5px solid #CBD5E1 !important;
+        background-color: #1C2230 !important;
+        border: 1.5px solid #334155 !important;
         border-radius: 12px !important;
         min-height: 50px !important;
         transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease !important;
@@ -93,9 +93,9 @@ st.markdown(
 
     [data-baseweb="input"] > div:focus-within,
     [data-baseweb="select"] > div:focus-within {
-        background-color: #FFFFFF !important;
-        border-color: #2563EB !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+        background-color: #22293A !important;
+        border-color: #3B82F6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
     }
 
     [data-baseweb="input"] input,
@@ -103,38 +103,38 @@ st.markdown(
     [data-baseweb="select"] div {
         font-size: 17px !important;
         font-weight: 500 !important;
-        color: #0F172A !important;
-        -webkit-text-fill-color: #0F172A !important;
+        color: #F8FAFC !important;
+        -webkit-text-fill-color: #F8FAFC !important;
         background-color: transparent !important;
     }
 
     [data-baseweb="input"] svg,
     [data-baseweb="select"] svg {
-        fill: #334155 !important;
-        color: #334155 !important;
+        fill: #94A3B8 !important;
+        color: #94A3B8 !important;
     }
 
-    /* Выпадающие меню календаря и списка */
+    /* Выпадающие меню списка и календаря в тёмном стиле */
     [data-baseweb="popover"],
     [data-baseweb="popover"] > div,
     [data-baseweb="calendar"],
     [role="listbox"] {
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1px solid #CBD5E1 !important;
+        background-color: #1C2230 !important;
+        color: #F8FAFC !important;
+        border: 1px solid #334155 !important;
         border-radius: 12px !important;
     }
     [data-baseweb="calendar"] button,
     [data-baseweb="calendar"] div,
     [role="option"] {
         font-size: 16px !important;
-        color: #0F172A !important;
-        background-color: #FFFFFF !important;
+        color: #F1F5F9 !important;
+        background-color: #1C2230 !important;
     }
     [role="option"]:hover,
     [aria-selected="true"] {
-        background-color: #EFF6FF !important;
-        color: #1D4ED8 !important;
+        background-color: #2563EB !important;
+        color: #FFFFFF !important;
         font-weight: 600 !important;
     }
 
@@ -147,22 +147,22 @@ st.markdown(
     [data-testid="stCheckbox"] label span {
         font-size: 17px !important;
         font-weight: 600 !important;
-        color: #111827 !important;
+        color: #E2E8F0 !important;
     }
 
-    /* 7. Кнопки в одну линию: главная акцентная «Проверить» и спокойная «Очистить» */
+    /* 7. Кнопки в одну линию: акцентная «Проверить» и тёмная «Очистить» */
     [data-testid="stBaseButton-primary"] {
-        background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
-        border: none !important;
+        background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+        border: 1px solid #60A5FA !important;
         border-radius: 12px !important;
         min-height: 50px !important;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
         transition: transform 0.15s ease, box-shadow 0.15s ease !important;
     }
     [data-testid="stBaseButton-primary"]:hover {
-        background: linear-gradient(135deg, #1D4ED8 0%, #4338CA 100%) !important;
+        background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
         transform: translateY(-1px) !important;
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.36) !important;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.48) !important;
     }
     [data-testid="stBaseButton-primary"] p,
     [data-testid="stBaseButton-primary"] span {
@@ -172,34 +172,34 @@ st.markdown(
     }
 
     [data-testid="stBaseButton-secondary"] {
-        background-color: #FFFFFF !important;
-        border: 1.5px solid #CBD5E1 !important;
+        background-color: #1C2230 !important;
+        border: 1.5px solid #334155 !important;
         border-radius: 12px !important;
         min-height: 50px !important;
         transition: all 0.15s ease !important;
     }
     [data-testid="stBaseButton-secondary"]:hover {
-        background-color: #F8FAFC !important;
-        border-color: #94A3B8 !important;
+        background-color: #252D3F !important;
+        border-color: #475569 !important;
         transform: translateY(-1px) !important;
     }
     [data-testid="stBaseButton-secondary"] p,
     [data-testid="stBaseButton-secondary"] span {
         font-size: 17px !important;
         font-weight: 600 !important;
-        color: #1E293B !important;
+        color: #E2E8F0 !important;
     }
 
     /* 8. Заголовок блока «Результат» */
     .result-heading {
         font-size: 19px;
         font-weight: 700;
-        color: #0F172A;
+        color: #F8FAFC;
         margin-top: 10px;
         margin-bottom: 10px;
     }
 
-    /* 9. Статусные плашки результата (строго в пределах ширины карточки) */
+    /* 9. Тёмные статусные плашки результата строго внутри рамки */
     [data-testid="stMarkdownContainer"] {
         width: 100% !important;
         max-width: 100% !important;
@@ -217,29 +217,41 @@ st.markdown(
         overflow-wrap: break-word;
     }
 
-    /* Нейтральное ожидание */
+    /* Ожидание проверки (тёмный графит) */
     .status-neutral {
-        background-color: #F8FAFC;
-        border: 1.5px dashed #CBD5E1;
-        color: #334155;
+        background-color: #1A202C;
+        border: 1.5px dashed #3B4254;
+        color: #E2E8F0;
     }
-    /* Тревожный стиль ошибки (несостыковка дня недели или просрочка) */
+    /* Ошибка / просрочка (глубокий тёмно-бордовый) */
     .status-danger {
-        background-color: #FEF2F2;
-        border: 2px solid #EF4444;
-        color: #7F1D1D;
+        background-color: #2A1215;
+        border: 1.5px solid #EF4444;
+        color: #FECACA;
     }
-    /* Предупреждение о скором дедлайне */
+    .status-danger .status-title,
+    .status-danger .status-timer-value {
+        color: #FCA5A5;
+    }
+    /* Скорый дедлайн (тёмно-янтарный) */
     .status-warning {
-        background-color: #FFFBEB;
-        border: 2px solid #F59E0B;
-        color: #78350F;
+        background-color: #271C0C;
+        border: 1.5px solid #F59E0B;
+        color: #FDE68A;
     }
-    /* Спокойный успешный статус */
+    .status-warning .status-title,
+    .status-warning .status-timer-value {
+        color: #FCD34D;
+    }
+    /* Всё совпадает (тёмно-изумрудный) */
     .status-success {
-        background-color: #F0FDF4;
-        border: 2px solid #22C55E;
-        color: #14532D;
+        background-color: #0D261D;
+        border: 1.5px solid #10B981;
+        color: #A7F3D0;
+    }
+    .status-success .status-title,
+    .status-success .status-timer-value {
+        color: #6EE7B7;
     }
 
     .status-top {
@@ -273,14 +285,14 @@ st.markdown(
     }
     .status-timer {
         padding-top: 12px;
-        border-top: 1px solid rgba(15, 23, 42, 0.12);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .status-timer-label {
         font-size: 13px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        opacity: 0.8;
+        color: #94A3B8;
         margin-bottom: 3px;
     }
     .status-timer-value {
@@ -296,11 +308,11 @@ st.markdown(
         opacity: 0.85;
     }
 
-    /* 10. Информационная карточка «Правила работы» */
+    /* 10. Тёмная информационная карточка «Правила работы» */
     .rules-header {
         font-size: 19px;
         font-weight: 700;
-        color: #0F172A;
+        color: #F8FAFC;
         margin-bottom: 12px;
         display: flex;
         align-items: center;
@@ -311,10 +323,10 @@ st.markdown(
         align-items: flex-start;
         gap: 12px;
         padding: 9px 0;
-        border-bottom: 1px solid #F1F5F9;
+        border-bottom: 1px solid #222836;
         font-size: 16px;
         line-height: 1.5;
-        color: #1E293B;
+        color: #CBD5E1;
     }
     .rule-item:last-child {
         border-bottom: none;
@@ -325,9 +337,9 @@ st.markdown(
         width: 26px;
         height: 26px;
         border-radius: 8px;
-        background-color: #EFF6FF;
-        border: 1px solid #BFDBFE;
-        color: #1D4ED8;
+        background-color: #1E293B;
+        border: 1px solid #334155;
+        color: #60A5FA;
         font-size: 14px;
         font-weight: 700;
         display: flex;
@@ -336,23 +348,23 @@ st.markdown(
         margin-top: 1px;
     }
 
-    /* 11. Аккордеон «Ручной расчёт» */
+    /* 11. Тёмный аккордеон «Ручной расчёт» */
     [data-testid="stExpander"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
+        background-color: #141821 !important;
+        border: 1px solid #262C3A !important;
         border-radius: 16px !important;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
     }
     [data-testid="stExpander"] summary,
     [data-testid="stExpander"] summary p,
     [data-testid="stExpander"] summary span {
         font-size: 16px !important;
         font-weight: 600 !important;
-        color: #1E293B !important;
+        color: #E2E8F0 !important;
     }
     [data-testid="stExpander"] summary svg {
-        fill: #1E293B !important;
-        color: #1E293B !important;
+        fill: #94A3B8 !important;
+        color: #94A3B8 !important;
     }
 
     /* Скрываем системные якоря рядом с заголовками */
